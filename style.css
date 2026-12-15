@@ -16,8 +16,8 @@ ul{padding-left:1.4em}
 .tc{text-align:center}
 
 /* Kopfbild + runder Hinweis */
-.hero{position:relative;height:650px;overflow:hidden;background:#ccc}
-.hero.home{height:543px;margin-top:64px}
+.hero{position:relative;height:clamp(420px,46vw,640px);overflow:hidden;background:#ccc}
+.hero.home{margin-top:0}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .wrap{height:100%}
 .badge{position:absolute;right:-30px;top:150px;width:330px;height:330px;border-radius:50%;background:rgba(232,231,222,.82);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
