@@ -48,7 +48,7 @@ ul{padding-left:1.4em}
 .intro.yoga-1 .portrait{position:absolute;top:-20px;right:30px;width:200px;margin:0}
 
 /* Wellen-Band mit rundem Foto */
-.band{height:380px;background-size:cover;background-position:center;background-repeat:no-repeat}
+.band{height:380px;background-image:var(--band);background-size:cover;background-position:center;background-repeat:no-repeat}
 .band .wrap{height:100%}
 .band .circle{position:absolute;right:20px;top:-60px;width:330px}
 
@@ -106,25 +106,84 @@ ul{padding-left:1.4em}
   .badge{right:20px;width:260px;height:260px;top:auto;bottom:30px}
   .badge .fs34{font-size:23px}
 }
+/* Handy-Leiste und Karten: nur auf dem Handy sichtbar */
+.mbar,.cards{display:none}
+
 @media (max-width:700px){
-  .hero{height:360px}.hero.home{height:320px;margin-top:0}
-  .badge{width:200px;height:200px;padding:18px;right:12px;bottom:16px}
-  .badge .fs34{font-size:17px}
-  .mainnav>ul>li{flex:0 0 calc(50% - 8px)}
-  .mainnav .dot{width:24px;height:24px}
-  .mainnav>ul>li>a{font-size:15px}
-  .intro{grid-template-columns:1fr;padding-top:30px;gap:30px}
-  .intro.yoga-1 .portrait{width:150px;right:0}
-  .fs20{font-size:18px}.fs22{font-size:19px}.fs25{font-size:20px}.fs40{font-size:30px}.fs60{font-size:40px}
-  .band{height:240px;background-size:contain;background-position:center bottom}
-  .band .circle{width:170px;top:-30px}
-  .withside,.text-page .withside{grid-template-columns:1fr}
-  .scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px}
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+
+  /* Kopfleiste mit Menü-Knopf */
+  .mbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:#e8e8de;padding:10px 18px;border-bottom:1px solid rgba(0,0,0,.1)}
+  .brand{font-size:19px;letter-spacing:.02em;text-decoration:none;color:#333}
+  .burger{width:44px;height:44px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px;cursor:pointer}
+  .burger span{display:block;height:2px;background:#333;border-radius:2px;transition:transform .2s,opacity .2s}
+  .menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .menu-open .burger span:nth-child(2){opacity:0}
+  .menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  /* Aufklappbares Menü */
+  .mainnav{display:none;position:fixed;left:0;right:0;top:65px;z-index:19;padding:6px 0 14px;max-height:calc(100vh - 65px);overflow:auto;box-shadow:0 10px 20px rgba(0,0,0,.12)}
+  .menu-open .mainnav{display:block}
+  .mainnav>ul{display:block;padding:0 18px}
+  .mainnav>ul>li>a{border-bottom:1px solid rgba(0,0,0,.15);padding:12px 0;font-size:18px;gap:12px}
+  .mainnav .dot{width:22px;height:22px}
+  .mainnav li:not(.active) .sub,.mainnav .sub{display:block;position:static;box-shadow:none;background:none;padding:4px 0 6px 34px;min-width:0}
+  .mainnav .sub a{font-size:16px;padding:7px 0}
+
+  /* Kopfbild: ganzes Bild zeigen, Hinweis darunter */
+  .hero,.hero.home{height:auto;margin-top:0;overflow:visible;background:none}
+  .hero>img{position:static;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .hero .wrap{height:auto;padding:0}
+  .badge{position:static;width:auto;height:auto;border-radius:0;background:#e8e8de;padding:14px 18px;display:block;border-bottom:1px solid rgba(0,0,0,.08)}
+  .badge p{display:inline}
+  .badge .fs34{font-size:18px;line-height:1.4}
+
+  /* Einstiegsseiten */
+  .intro{grid-template-columns:1fr;padding-top:28px;padding-bottom:40px;gap:22px}
+  .intro .title-img{width:78%;max-width:340px}
+  .intro.yoga-1 .left{padding-top:0;display:flex;align-items:center;gap:12px}
+  .intro.yoga-1 .title-img{width:62%}
+  .intro.yoga-1 .portrait{position:static;width:34%;max-width:150px}
+  .intro .portrait{width:60%;max-width:260px;margin:24px auto 0}
+  .fs20,.fs22{font-size:17px}.fs25{font-size:19px}.fs26{font-size:21px}.fs40{font-size:28px}.fs60{font-size:36px}.fs16{font-size:16px}
+
+  /* Wellen-Band: komplett zeigen, Foto darüber */
+  .band{height:auto;background-image:none}
+  .band .wrap{height:auto;display:flex;flex-direction:column;align-items:center}
+  .band:after{content:"";display:block;width:100%;aspect-ratio:3.4/1;background:var(--band) center/100% auto no-repeat}
+  .band .circle{position:static;width:200px;margin:0 auto -6px}
+
+  /* Unterseiten */
+  .sub{padding-top:28px;padding-bottom:40px}
+  .headrow{gap:8px;margin-bottom:18px;flex-direction:column}
+  .withside,.text-page .withside{grid-template-columns:1fr;gap:24px}
+  .feedback{border-top:1px solid rgba(0,0,0,.15);padding-top:20px}
+  .feedback .fb{margin-bottom:26px}
+  .kiss{width:220px;margin:0 0 20px}
+  .scrollx.has-cards{display:none}
+  .cards{display:block;margin-bottom:24px}
+  .cards-head{font-weight:700;margin-bottom:10px}
+  .card{background:rgba(255,255,255,.55);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:16px;line-height:1.45}
+  .card .c0{font-weight:700;font-size:17px;margin-bottom:6px}
+  .card .c2{margin-top:8px;font-weight:700}
+  .card .c0:empty{display:none}
+  .scrollx{overflow-x:auto;margin:0 -18px;padding:0 18px}
   .scrollx .course{min-width:620px}
-  .course .fs20{font-size:15px}
-  .st-row{grid-template-columns:1fr}
-  .st-lines{height:40px;margin:0}
+  .btn{width:100%;font-size:15px;padding:13px 18px}
+  .cta{margin-top:28px}
+  .sideimg img{max-width:260px;margin:0 auto}
+
+  /* Ausbildungsstruktur untereinander */
+  .struct{margin-top:50px}
+  .st-row{grid-template-columns:1fr;gap:14px}
+  .st-lines{height:30px;margin:0}
   .st-lines:after{display:none}
-  .st-lines:before{height:40px}
+  .st-lines:before{height:30px}
+  .box .fs25{font-size:17px}
+
+  .legal{padding-top:28px}
+  .legal h1.fs60,.legal>h1{font-size:26px;overflow-wrap:anywhere}
+  .legal .text h1,.legal .text h2{font-size:18px!important}
   .foot .wrap{justify-content:center}
 }
