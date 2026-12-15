@@ -44,13 +44,14 @@ ul{padding-left:1.4em}
 
 .circle{border-radius:50%;object-fit:cover;aspect-ratio:1/1}
 .intro .portrait{width:75%;margin:40px auto 0}
-.intro.yoga-1 .left{padding-top:60px}
-.intro.yoga-1 .portrait{position:absolute;top:-20px;right:30px;width:200px;margin:0}
+.intro.yoga-1 .left{padding-top:0}
+.intro.yoga-1 .portrait{width:240px;margin:36px auto 0}
 
 /* Wellen-Band mit rundem Foto */
 .band{height:380px;background-image:var(--band);background-size:cover;background-position:center;background-repeat:no-repeat}
-.band .wrap{height:100%}
-.band .circle{position:absolute;right:20px;top:-60px;width:330px}
+.band .wrap{height:100%;position:relative}
+.band .circle{position:absolute;right:20px;top:-150px;width:250px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.intro:has(+ .band .circle){padding-bottom:170px}
 
 /* Unterseiten */
 .sub{padding-top:50px;padding-bottom:60px}
@@ -152,7 +153,8 @@ ul{padding-left:1.4em}
   .band{height:auto;background-image:none}
   .band .wrap{height:auto;display:flex;flex-direction:column;align-items:center}
   .band:after{content:"";display:block;width:100%;aspect-ratio:3.4/1;background:var(--band) center/100% auto no-repeat}
-  .band .circle{position:static;width:200px;margin:0 auto -6px}
+  .band .circle{position:static;width:200px;margin:0 auto -6px;box-shadow:none}
+  .intro:has(+ .band .circle){padding-bottom:40px}
 
   /* Unterseiten */
   .sub{padding-top:28px;padding-bottom:40px}
