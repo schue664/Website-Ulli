@@ -191,7 +191,7 @@ ul{padding-left:1.4em}
 /* Ergänzungen Dezember 2026 */
 .subhead{margin:46px 0 18px}
 .course.rows{grid-template-columns:31% 44% 1fr;row-gap:28px}
-.teasers{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.teasers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
 .teaser{display:block;background:rgba(255,255,255,.55);border-radius:14px;overflow:hidden;text-decoration:none;color:#333;transition:transform .15s}
 .teaser:hover{transform:translateY(-3px)}
 .teaser img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -199,4 +199,12 @@ ul{padding-left:1.4em}
 @media (max-width:700px){
   .teasers{grid-template-columns:1fr}
   .subhead{margin:34px 0 14px}
+}
+.withside.support{grid-template-columns:1fr 360px;gap:40px}
+.support .photo img{width:100%;border-radius:14px}
+.cta.left{text-align:left}
+@media (max-width:700px){
+  .withside.support{grid-template-columns:1fr}
+  .support .photo{order:-1}
+  .support .photo img{max-height:420px;object-fit:cover;object-position:center 30%}
 }
