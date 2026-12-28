@@ -25,7 +25,7 @@ ul{padding-left:1.4em}
 
 /* Hauptmenü */
 .mainnav{background:var(--bg,#e8e8de);padding:28px 0 0}
-.mainnav>ul{list-style:none;margin:0 auto;padding:0 10px;max-width:1060px;display:flex;justify-content:space-between;gap:8px}
+.mainnav>ul{list-style:none;margin:0 auto;padding:0 10px;max-width:1060px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .mainnav>ul>li{flex:1 1 0;position:relative;min-width:0}
 .mainnav>ul>li>a{display:flex;align-items:center;gap:6px;text-decoration:none;padding:4px 0 6px;border-bottom:2px solid #333;font-size:16px;color:#333;white-space:nowrap}
 .mainnav .dot{width:34px;height:34px;border-radius:50%;background:var(--c);flex:none}
@@ -33,7 +33,7 @@ ul{padding-left:1.4em}
 .mainnav .sub{list-style:none;padding:4px 0 0 40px;margin:0}
 .mainnav .sub a{display:block;font-size:14px;text-decoration:none;color:#333;padding:2px 0}
 .mainnav .sub a:hover,.mainnav .sub a[aria-current]{color:var(--c)}
-.mainnav li:not(.active) .sub{display:none;position:absolute;left:0;top:100%;z-index:5;background:var(--bg,#e8e8de);padding:6px 12px 8px 40px;min-width:100%;box-shadow:0 6px 12px rgba(0,0,0,.08)}
+.mainnav li:not(.active) .sub{display:none;position:absolute;left:0;top:100%;z-index:5;background:var(--bg,#e8e8de);padding:4px 12px 8px 40px;min-width:100%;box-shadow:0 6px 12px rgba(0,0,0,.08)}
 .mainnav li:not(.active):hover .sub,.mainnav li:not(.active):focus-within .sub{display:block}
 .mainnav{padding-bottom:40px}
 
